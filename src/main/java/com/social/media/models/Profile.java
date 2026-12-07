@@ -9,5 +9,6 @@ public class Profile {
     private Long id;
 
     @OneToOne
+    @JoinColumn(name = "end_user")
     private EndUser user;
 }
