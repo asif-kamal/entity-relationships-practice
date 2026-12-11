@@ -1,11 +1,10 @@
 package com.social.media.models;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 @Entity
@@ -20,5 +19,8 @@ public class SocialGroup {
     @ManyToMany(mappedBy = "groups")
     private Set<EndUser> users = new HashSet<>();
 
-
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
 }
