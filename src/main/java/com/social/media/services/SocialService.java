@@ -1,14 +1,22 @@
 package com.social.media.services;
 
+import com.social.media.models.EndUser;
+import com.social.media.repositories.EndUserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class SocialService {
-    public Object getAllEndUsers() {
-        return null;
+    @Autowired
+    private EndUserRepository endUserRepository;
+
+    public List<EndUser> getAllEndUsers() {
+        return endUserRepository.findAll();
     }
 
-    public Object createEndUser() {
-        return null;
+    public EndUser createEndUser(EndUser endUser) {
+        return endUserRepository.save(endUser);
     }
 }
