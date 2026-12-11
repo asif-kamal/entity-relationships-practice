@@ -22,7 +22,7 @@ public class SocialController {
         return new ResponseEntity<>(socialService.getAllEndUsers(), HttpStatus.OK);
     }
 
-    @PostMapping("/social/user")
+    @PostMapping("/social/users")
     public ResponseEntity<EndUser> createEndUser(@RequestBody EndUser endUser) {
         return new ResponseEntity<>(socialService.createEndUser(endUser), HttpStatus.CREATED);
     }
