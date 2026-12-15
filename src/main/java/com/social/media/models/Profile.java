@@ -21,4 +21,12 @@ public class Profile {
     private EndUser user;
 
     private String description;
+
+    public void setEndUser(EndUser endUser) {
+        this.user = endUser;
+        if (user.getProfile() != this) {
+            user.setProfile(this);
+        }
+
+    }
 }
