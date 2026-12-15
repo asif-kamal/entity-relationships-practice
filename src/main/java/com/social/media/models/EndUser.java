@@ -15,7 +15,7 @@ public class EndUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(mappedBy = "user")
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     //@JoinColumn(name = "profile_id")
     private Profile profile;
 
@@ -33,5 +33,10 @@ public class EndUser {
     @Override
     public int hashCode() {
         return Objects.hash(id);
+    }
+
+    public void setProfile(Profile profile) {
+        profile.setUser(this);
+        this.profile = profile;
     }
 }

@@ -19,4 +19,6 @@ public class Profile {
     @JoinColumn(name = "end_user")
     @JsonIgnore
     private EndUser user;
+
+    private String description;
 }

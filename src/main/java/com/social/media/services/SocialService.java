@@ -17,6 +17,7 @@ public class SocialService {
     }
 
     public EndUser createEndUser(EndUser endUser) {
+        endUser.setId(null);          // never trust a client-supplied id on create
         return endUserRepository.save(endUser);
     }
 }
