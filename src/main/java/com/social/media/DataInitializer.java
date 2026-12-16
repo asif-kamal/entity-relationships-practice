@@ -18,13 +18,13 @@ public class DataInitializer {
 
     private final EndUserRepository userRepository;
     private final SocialGroupRepository groupRepository;
-    private final ProfileRepository socialProfileRepository;
+    private final ProfileRepository profileRepository;
     private final PostRepository postRepository;
 
-    public DataInitializer(EndUserRepository userRepository, SocialGroupRepository groupRepository, ProfileRepository socialProfileRepository, PostRepository postRepository) {
+    public DataInitializer(EndUserRepository userRepository, SocialGroupRepository groupRepository, ProfileRepository profileRepository, PostRepository postRepository) {
         this.userRepository = userRepository;
         this.groupRepository = groupRepository;
-        this.socialProfileRepository = socialProfileRepository;
+        this.profileRepository = profileRepository;
         this.postRepository = postRepository;
     }
 
@@ -94,9 +94,9 @@ public class DataInitializer {
             profile3.setUser(user3);
 
             // Save profiles to the database (assuming you have a SocialProfileRepository)
-            socialProfileRepository.save(profile1);
-            socialProfileRepository.save(profile2);
-            socialProfileRepository.save(profile3);
+            profileRepository.save(profile1);
+            profileRepository.save(profile2);
+            profileRepository.save(profile3);
         };
     }
 }

@@ -20,4 +20,11 @@ public class SocialService {
         endUser.setId(null);          // never trust a client-supplied id on create
         return endUserRepository.save(endUser);
     }
+
+    public EndUser deleteEndUser(Long id) {
+        EndUser endUser = endUserRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        endUserRepository.delete(endUser);
+        return endUser;
+    }
 }
