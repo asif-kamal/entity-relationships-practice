@@ -15,7 +15,7 @@ public class EndUser {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @OneToOne(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
     //@JoinColumn(name = "profile_id")
     private Profile profile;
 
@@ -36,7 +36,9 @@ public class EndUser {
     }
 
     public void setProfile(Profile profile) {
-        profile.setUser(this);
         this.profile = profile;
+        if (profile != null) {
+            profile.setUser(this);
+        }
     }
 }

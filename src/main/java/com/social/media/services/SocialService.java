@@ -1,7 +1,9 @@
 package com.social.media.services;
 
 import com.social.media.models.EndUser;
+import com.social.media.models.Profile;
 import com.social.media.repositories.EndUserRepository;
+import com.social.media.repositories.ProfileRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,7 +19,7 @@ public class SocialService {
     }
 
     public EndUser createEndUser(EndUser endUser) {
-        endUser.setId(null);          // never trust a client-supplied id on create
+        endUser.setId(null);// never trust a client-supplied id on create
         return endUserRepository.save(endUser);
     }
 
