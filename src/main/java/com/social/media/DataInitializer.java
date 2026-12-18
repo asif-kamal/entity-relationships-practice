@@ -97,6 +97,11 @@ public class DataInitializer {
             profileRepository.save(profile1);
             profileRepository.save(profile2);
             profileRepository.save(profile3);
+
+
+            //Fetch types
+            System.out.println("Fetching End User");
+            userRepository.findById(1L);
         };
     }
 }
